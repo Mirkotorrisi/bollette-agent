@@ -1,0 +1,21 @@
+# Dependabot: controlla ogni settimana le dipendenze e apre PR di aggiornamento.
+# Gratuito per le repo GitHub; attivo appena questo file è sul branch di default.
+# L'ecosistema "pip" copre Pipfile/Pipfile.lock, pyproject.toml/poetry.lock e requirements.txt.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    labels: ["dependencies"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
